@@ -4,8 +4,8 @@ Gerbil Slides, a clone of Google Slides, is a web-based editing and presentation
 ### Basic Features
 1.  Hosting on Heroku (04/03/2020, 1 day)
 2.  New account creation, login, and guest/demo login (04/04/2018, 2 days)
-  - users can sign up, sign in, and log out
-  - users can use a demo login to try the site
+    - users can sign up, sign in, and log out
+    - users can use a demo login to try the site
     - users cannot access the slides editing page without logging in
 3.  Basic editing and presentation interface (04/06/2018, 2 days)
     - The user interface of the intro and editing pages are similar to Google Slides. 
