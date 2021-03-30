@@ -1,3 +1,9 @@
+# MVP List
+
+Gerbil Slides, a clone of Google Slides, is a web-based editing and presentation application that supports the create, read, update, delete, as well as rendering of basic slides, texts, and graphics.
+
+### Basic Features
+
 **1.  Hosting on Heroku (04/03/2020, 1 day)**
 
 **2.  New account creation, login, and guest/demo login (04/04/2018, 2 days)**
