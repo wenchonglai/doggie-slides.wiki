@@ -1,6 +1,8 @@
 # Postgres Database Schema
 
 ## `users`
+Table `users` stores user and user session information.
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -13,6 +15,8 @@
 - index on `session_token, unique: true`
 
 ## `files`
+Table `files` stores user ownership and default page width/height information.
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -25,6 +29,8 @@
 - index on `owner_id`
 
 ## `slides`
+Table `slices` stores the slides in relation to files and their display orders(page numbers).
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -35,39 +41,51 @@
 - `file_id` references `files`
 - index on `file_id`
 
-## `groups`
+## `orders`
+Table `orders` stores the display orders of different objects within a same slide.
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |slide_id|integer|not null, indexed, **foreign key**|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
+
 - `slide_id` references `slides`
 - index on `slide_id`
+
+## `groups`
+Table `groups` stores the groups in relation to display orders.
+
+|column name|data type|details|
+|-|-|-|
+|*id*|*integer*|*not null, primary key*|
+|order_id|integer|not null, indexed, **foreign key**|
+|transform_string|string|not null|
+|*created_at*|*datetime*|*not null*|
+|*updated_at*|*datetime*|*not null*|
+- `order_id` references `orders, unique: true`
+- index on `order_id`
 
 ## `wrappers`
+Table `wrappers` stores the presentation element wrappers in relation to display orders.
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
-|slide_id|integer|not null, indexed, **foreign key**|
 |group_id|integer|indexed, **foreign key**|
-|order|integer|not null, indexed|
-|x0|integer|not null, indexed|
-|y0|integer|not null, indexed|
-|x1|integer|not null, indexed|
-|y1|integer|not null, indexed|
+|order_id|integer|not null, indexed, **foreign key**|
+|type|string|not null|
+|width|integer|not null|
+|height|integer|not null|
+|transform_string|string|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `slide_id` references `slides`
-- index on `slide_id`
 - `group_id` references `groups`
 - index on `group_id`
-- index on `x0`
-- index on `y0`
-- index on `y1`
-- index on `y1`
+- `order_id` references `orders, unique: true`
+- index on `order_id`
+- `type` includes `["diagram", "image", "text", "group"]`  
 
-## `diagrams`
+## `shapes`
+Table `shapes` stores the geometric shapes in relation to wrappers, as well as their styles.
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -81,6 +99,7 @@
 - index on `wrapper_id, unique: true`
 
 ## `images`
+Table `images` stores the images in relation to wrappers, as well as their actual sizes, crops, and styles 
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -99,6 +118,8 @@
 - index on `wrapper_id, unique: true`
 
 ## `text_boxes`
+Table `text_boxes` stores textboxes in relation to wrappers, as well as the text contents.
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -110,6 +131,7 @@
 - index on `wrapper_id, unique: true`
 
 ## `text_styles`
+Table `text_styles` stores the text styles and their locations(offsets) in relation to wrappers.
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
