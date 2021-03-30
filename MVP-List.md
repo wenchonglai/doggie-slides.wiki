@@ -25,7 +25,7 @@ Gerbil Slides, a clone of Google Slides, is a web-based editing and presentation
   - Logged in users can type in text boxes
   - Logged in users can add/change/remove basic text styles including fill, font family, bold, italic, underscore and horizontal alignments.
 
-### 6. Image and shape editing (4/12/2018, 2 day)
+### 6. Image and shape editing (4/12/2018, 2 days)
   - Logged in users can create/edit/delete images
   - Logged in users can crop images and apply image filters
   - Logged in users can create/edit/delete basic shapes including straight lines, squares, eclipses, and straight-line arrows
