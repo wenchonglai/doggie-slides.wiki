@@ -42,28 +42,19 @@ Table `slides` stores the slides in relation to files and their display orders(p
 - `file_id` references `files`
 - index on `file_id`
 
-## `orders`
-Table `orders` stores the display orders of different objects within a same slide.
+## `groups`
+Table `groups` stores the groups in relation to slides.
+
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |slide_id|integer|not null, indexed, **foreign key**|
-
-- `slide_id` references `slides`
-- index on `slide_id`
-
-## `groups`
-Table `groups` stores the groups in relation to display orders.
-
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|order_id|integer|not null, indexed, **foreign key**|
+|order|integer|not null|
 |transform_string|text|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `order_id` references `orders, unique: true`
-- index on `order_id`
+- `slide_id` references `slides, unique: true`
+- index on `slide_id`
 
 ## `wrappers`
 Table `wrappers` stores the presentation element wrappers in relation to display orders.
@@ -71,7 +62,8 @@ Table `wrappers` stores the presentation element wrappers in relation to display
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |group_id|integer|indexed, **foreign key**|
-|order_id|integer|not null, indexed, **foreign key**|
+|slide_id|integer|not null, indexed, **foreign key**|
+|order|integer|not null|
 |type|string|not null|
 |width|integer|not null|
 |height|integer|not null|
@@ -80,8 +72,8 @@ Table `wrappers` stores the presentation element wrappers in relation to display
 |*updated_at*|*datetime*|*not null*|
 - `group_id` references `groups`
 - index on `group_id`
-- `order_id` references `orders, unique: true`
-- index on `order_id`
+- `slide_id` references `slides, unique: true`
+- index on `slide_id`
 - `type` includes `["diagram", "image", "text", "group"]`  
 
 ## `shapes`
