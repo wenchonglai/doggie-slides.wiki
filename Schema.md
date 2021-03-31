@@ -30,17 +30,18 @@ Table `files` stores user ownership and default page width/height information.
 - index on `owner_id`
 
 ## `slides`
-Table `slides` stores the slides in relation to files and their display orders(page numbers).
+Table `slides` stores the slides in relation to `files` and their display orders(page numbers).
 
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |file_id|integer|not null, indexed, **foreign key**|
-|page_num|integer|not null|
+|order|integer|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `file_id` references `files`
 - index on `file_id`
+- index on `[file_id, order]: unique: true`
 
 ## `groups`
 Table `groups` stores the groups in relation to slides.
@@ -57,7 +58,7 @@ Table `groups` stores the groups in relation to slides.
 - index on `slide_id`
 
 ## `wrappers`
-Table `wrappers` stores the presentation element wrappers in relation to display orders.
+Table `wrappers` stores the presentation element wrappers in relation to `slides`.
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -77,7 +78,7 @@ Table `wrappers` stores the presentation element wrappers in relation to display
 - `type` includes `["diagram", "image", "text", "group"]`  
 
 ## `shapes`
-Table `shapes` stores the geometric shapes in relation to wrappers, as well as their styles.
+Table `shapes` stores the geometric shapes in relation to `wrappers`, as well as their styles.
 
 |column name|data type|details|
 |-|-|-|
@@ -92,7 +93,7 @@ Table `shapes` stores the geometric shapes in relation to wrappers, as well as t
 - index on `wrapper_id, unique: true`
 
 ## `images`
-Table `images` stores the images in relation to wrappers, as well as their actual sizes, crops, and styles 
+Table `images` stores the images in relation to `wrappers`, as well as their actual sizes, crops, and styles 
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
@@ -110,8 +111,8 @@ Table `images` stores the images in relation to wrappers, as well as their actua
 - `wrapper_id` references `wrappers`
 - index on `wrapper_id, unique: true`
 
-## `text_boxes`
-Table `text_boxes` stores textboxes in relation to wrappers, as well as the text contents.
+## `textboxes`
+Table `textboxes` stores textboxes in relation to `wrappers`, as well as the text contents.
 
 |column name|data type|details|
 |-|-|-|
@@ -124,7 +125,7 @@ Table `text_boxes` stores textboxes in relation to wrappers, as well as the text
 - index on `wrapper_id, unique: true`
 
 ## `text_styles`
-Table `text_styles` stores the text styles and their locations(offsets) in relation to wrappers.
+Table `text_styles` stores the text styles and their locations(offsets) in relation to `textboxes`.
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
