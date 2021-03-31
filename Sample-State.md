@@ -46,7 +46,7 @@
         wrapperIds: [2, 4]
       },
       2: {
-        id: 2
+        id: 2,
         sliceId: 1,
         order: 1,
         transformString: "translate(50 100)",
@@ -72,7 +72,7 @@
         objectId: 1,
         groupId: 1,
         slideId: 1,
-        order: 2,
+        order: 3,
         type: "SHAPE",
         width: 50,
         height: 50,
@@ -138,7 +138,7 @@
         wrapperId: 6,
         type: "CIRCLE",
         pathString: "",
-        styleString: "stroke-width=6 stroke=blue"
+        styleString: "stroke-width=6; stroke=blue"
       },
       //...
     },
