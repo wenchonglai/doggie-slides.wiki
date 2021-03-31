@@ -1,135 +1,199 @@
-# Postgres Database Schema
+```js
+{ 
+  entities: {
+    users: {
+      1: {
+        id: 1,
+        email: "user@mail.com"
+      },
+      // there should be only one user before the bonus feature of collaboration 
+    },
 
-## `users`
-Table `users` stores user and user session information.
+    files: {
+      1: {
+        id: 1,
+        filename: "presentation",
+        ownerId: 1,
+        slideIds: [1, 2]
+      },
+      // there should be only one file
+    },
 
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|email|string|not null, indexed, unique|
-|password_digest|string|not null|
-|session_token|string|not null, indexed, unique|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- index on `email, unique: true`
-- index on `session_token, unique: true`
+    slides: {
+      1: {
+        id: 1,
+        fileId: 1,
+        order: 1,               
+        groupIds: [1,2],
+        wrapperIds: [1,2,3,4],
+      },
+      2: {
+        id: 2,
+        fileId: 1,
+        order: 0,               
+        groupIds: [],
+        wrapperIds: [5,6]
+      },
+      //...
+    },
 
-## `files`
-Table `files` stores user ownership and default page width/height information.
+    groups: {
+      1: {
+        id: 1,
+        sliceId: 1,
+        order: 2,
+        transformString: "",
+        wrapperIds: [2, 4]
+      },
+      2: {
+        id: 2
+        sliceId: 1,
+        order: 1,
+        transformString: "translate(50 100)",
+        wrapperIds: [3]
+      },
+      //...
+    },
 
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|owner_id|integer|not null, indexed, **foreign key**|
-|filename|string|not null|
-|width|integer|not null|
-|height|integer|not null|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `owner_id` references `users`
-- index on `owner_id`
+    wrappers: {
+      1: {
+        id: 1,
+        objectId: 1,
+        groupId: null,
+        slideId: 1,
+        order: 0,
+        type: "TEXTBOX",
+        width: 300,
+        height: 150,
+        transformString: "",
+      },
+      2: {
+        id: 2,
+        objectId: 1,
+        groupId: 1,
+        slideId: 1,
+        order: 2,
+        type: "SHAPE",
+        width: 50,
+        height: 50,
+        transformString: "rotate(45)"
+      },
+      3: {
+        id: 3,
+        objectId: 1,
+        groupId: 2,
+        slideId: 1,
+        order: 1,
+        type: "IMAGE",
+        width: 100,
+        height: 100,
+        transformString: "scale(1 0.5)"
+      },
+      4: {
+        id: 4,
+        objectId: 2,
+        groupId: 1,
+        slideId: 1,
+        order: 2,
+        type: "IMAGE",
+        width: 200,
+        height: 200,
+        transformString: "translate(50 50)"
+      },
+      5: {
+        id: 5,
+        objectId: 2,
+        groupId: null,
+        slideId: 2,
+        order: 2,
+        type: "TEXTBOX",
+        width: 20,
+        height: 20,
+        transformString: ""
+      },
+      6: {
+        id: 6,
+        objectId: 2,
+        groupId: null,
+        slideId: 2,
+        order: 1,
+        type: "SHAPE",
+        width: 20,
+        height: 20,
+        transformString: "translate(100 0)"
+      },
+      //...
+    },
 
-## `slides`
-Table `slides` stores the slides in relation to `files` and their display orders(page numbers).
+    shapes: {
+      1: {
+        id: 1,
+        wrapperId: 2,
+        type: "RECTANGLE",
+        pathString: "",
+        styleString: "fill=#000000"
+      },
+      2: {
+        id: 2,
+        wrapperId: 6,
+        type: "CIRCLE",
+        pathString: "",
+        styleString: "stroke-width=6 stroke=blue"
+      },
+      //...
+    },
 
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|file_id|integer|not null, indexed, **foreign key**|
-|order|integer|not null|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `file_id` references `files`
-- index on `file_id`
-- index on `[file_id, order]: unique: true`
+    images: {
+      1: {
+        id: 1,
+        wrapperId: 3,
+        width: 240,
+        height: 120,
+        transformString: "scale(0.5 1) translate(-10 -10)",
+        styleString: ""
+      },
+      2: {
+        id: 2,
+        wrapperId: 4,
+        width: 100,
+        height: 100,
+        transformString: "scale(2 2)",
+        styleString: ""
+      },
+      //...
+    },
 
-## `groups`
-Table `groups` stores the groups in relation to slides.
+    textboxes: {
+      1: {
+        id: 1,
+        wrapperId: 1,
+        text: "Hello World!",
+        styleIds: [1, 2]
+      },
+      2: {
+        id: 2,
+        wrapperId: 5,
+        text: "yo!"
+        styleIds: []
+      },
+      //...
+    },
 
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|slide_id|integer|not null, indexed, **foreign key**|
-|order|integer|not null|
-|transform_string|text|default: ""|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `slide_id` references `slides, unique: true`
-- index on `slide_id`
-
-## `wrappers`
-Table `wrappers` stores the presentation element wrappers in relation to `slides`.
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|group_id|integer|indexed, **foreign key**|
-|slide_id|integer|not null, indexed, **foreign key**|
-|order|integer|not null|
-|type|string|not null|
-|width|integer|not null|
-|height|integer|not null|
-|transform_string|text|default: ""|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `group_id` references `groups`
-- index on `group_id`
-- `slide_id` references `slides, unique: true`
-- index on `slide_id`
-- `type` includes `["diagram", "image", "text", "group"]`  
-
-## `shapes`
-Table `shapes` stores the geometric shapes in relation to `wrappers`, as well as their styles.
-
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
-|type|string|not null|
-|path_string|text|not null|
-|style_string|text|default: ""|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
-
-## `images`
-Table `images` stores the images in relation to `wrappers`, as well as their actual sizes, crops, and styles 
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
-|url/blob|TBD|not null|
-|width|integer|not null|
-|height|integer|not null|
-|transform_string|text|default: ""|
-|style_string|text|default: ""|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
-
-## `textboxes`
-Table `textboxes` stores textboxes in relation to `wrappers`, as well as the text contents.
-
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
-|text|text|not null|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
-
-## `text_styles`
-Table `text_styles` stores the text styles and their locations(offsets) in relation to `textboxes`.
-|column name|data type|details|
-|-|-|-|
-|*id*|*integer*|*not null, primary key*|
-|textbox_id|integer|not null, indexed, **foreign key**|
-|style_string|text|default: ""|
-|offset|integer|not null|
-|*created_at*|*datetime*|*not null*|
-|*updated_at*|*datetime*|*not null*|
-- `textbox_id` references `textboxs`
-- index on `textbox_id`
+    textStyles: {
+      1: {
+        id: 1,
+        textboxId: 1,
+        styleString: "font: 300 16px Times",
+        offset: 0
+      },
+      2: {
+        id: 2,
+        textboxId: 1,
+        styleString: "font: 800 16px; fill: red",
+        offset: 7
+      },
+      //...
+    }
+  }
+}
+```
