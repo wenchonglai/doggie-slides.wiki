@@ -194,6 +194,28 @@
       },
       //...
     }
-  }
+  },
+
+  session: { currentUserId: 1 },
+
+  errors: {
+    login: [
+      "Incorrect username/password combination",
+      "Not connected to the server",
+    ],
+    collaboration: [
+      "Cannot collaborate on the same element",
+    ],
+    performance: [
+      "Text too long",
+      "Too many objects",
+      "Too many text styles"
+    ]
+  },
+
+  ui: {
+    viewMode: "FILM_STRIP"//, "GRID", "PRESENTATION"
+    currentSlideId: 1,
+  },
 }
 ```
