@@ -190,7 +190,7 @@
         id: 2,
         textboxId: 1,
         styleString: "font: 800 16px; fill: red",
-        offset: 7
+        offset: 6
       },
       //...
     }
