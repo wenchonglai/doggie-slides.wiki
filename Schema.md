@@ -21,6 +21,7 @@ Table `files` stores user ownership and default page width/height information.
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |owner_id|integer|not null, indexed, **foreign key**|
+|filename|string|not null|
 |width|integer|not null|
 |height|integer|not null|
 |*created_at*|*datetime*|*not null*|
@@ -29,7 +30,7 @@ Table `files` stores user ownership and default page width/height information.
 - index on `owner_id`
 
 ## `slides`
-Table `slices` stores the slides in relation to files and their display orders(page numbers).
+Table `slides` stores the slides in relation to files and their display orders(page numbers).
 
 |column name|data type|details|
 |-|-|-|
@@ -58,7 +59,7 @@ Table `groups` stores the groups in relation to display orders.
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |order_id|integer|not null, indexed, **foreign key**|
-|transform_string|string|not null|
+|transform_string|text|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `order_id` references `orders, unique: true`
@@ -74,7 +75,7 @@ Table `wrappers` stores the presentation element wrappers in relation to display
 |type|string|not null|
 |width|integer|not null|
 |height|integer|not null|
-|transform_string|string|not null|
+|transform_string|text|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `group_id` references `groups`
