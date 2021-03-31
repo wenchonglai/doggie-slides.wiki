@@ -51,7 +51,7 @@ Table `groups` stores the groups in relation to slides.
 |*id*|*integer*|*not null, primary key*|
 |slide_id|integer|not null, indexed, **foreign key**|
 |order|integer|not null|
-|transform_string|text|not null|
+|transform_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `slide_id` references `slides, unique: true`
@@ -68,7 +68,7 @@ Table `wrappers` stores the presentation element wrappers in relation to `slides
 |type|string|not null|
 |width|integer|not null|
 |height|integer|not null|
-|transform_string|text|not null|
+|transform_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `group_id` references `groups`
@@ -86,7 +86,7 @@ Table `shapes` stores the geometric shapes in relation to `wrappers`, as well as
 |wrapper_id|integer|not null, indexed, **foreign key**|
 |type|string|not null|
 |path_string|text|not null|
-|style_string|text|not null|
+|style_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `wrapper_id` references `wrappers`
@@ -101,11 +101,8 @@ Table `images` stores the images in relation to `wrappers`, as well as their act
 |url/blob|TBD|not null|
 |width|integer|not null|
 |height|integer|not null|
-|offset_x|integer|not null|
-|offset_y|integer|not null|
-|scale_x|integer|not null|
-|scale_y|integer|not null|
-|style_string|text|not null|
+|transform_string|text|default: ""|
+|style_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `wrapper_id` references `wrappers`
@@ -130,7 +127,7 @@ Table `text_styles` stores the text styles and their locations(offsets) in relat
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |textbox_id|integer|not null, indexed, **foreign key**|
-|style_string|text|not null|
+|style_string|text|default: ""|
 |offset|integer|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
