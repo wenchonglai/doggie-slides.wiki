@@ -6,11 +6,10 @@
 - `/signup`
   - `SessionForm`
 - `presentations/:id/slides/:file_id`
-  - `svg`
-    - `SVGSlideIndex`
-      - `SVGSlide`
-        - `SVGWrapperGroup`
-        - `SVGWrapper`
-          - `SVGTextbox`
-          - `SVGShape`
-          - `SVGImage`
+  - `SVGSlideIndex`
+    - `SVGSlide`
+      - `SVGWrapperGroup`
+      - `SVGWrapper`
+        - `SVGTextbox`
+        - `SVGShape`
+        - `SVGImage`
