@@ -1,0 +1,16 @@
+#Frontend Routes
+- `/`
+  - `Splash`
+- `/login`
+  - `SessionForm`
+- `/signup`
+  - `SessionForm`
+- `presentations/:id/slides/:file_id`
+  - `svg`
+    - `SVGSlideIndex`
+      - `SVGSlide`
+        - `SVGWrapperGroup`
+        - `SVGWrapper`
+          - `SVGTextbox`
+          - `SVGShape`
+          - `SVGImage`
