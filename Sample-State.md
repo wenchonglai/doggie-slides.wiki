@@ -9,27 +9,27 @@
       // there should be only one user before the bonus feature of collaboration 
     },
 
-    files: {
+    docs: {
       1: {
         id: 1,
         filename: "presentation",
         ownerId: 1,
         slideIds: [1, 2]
       },
-      // there should be only one file
+      // there should be only one doc
     },
 
     slides: {
       1: {
         id: 1,
-        fileId: 1,
+        docId: 1,
         order: 1,               
         groupIds: [1,2],
         wrapperIds: [1,2,3,4],
       },
       2: {
         id: 2,
-        fileId: 1,
+        docId: 1,
         order: 0,               
         groupIds: [],
         wrapperIds: [5,6]
