@@ -23,14 +23,16 @@
       1: {
         id: 1,
         docId: 1,
-        order: 1,               
+        order: 1,   
+        skipped: false,            
         groupIds: [1,2],
         wrapperIds: [1,2,3,4],
       },
       2: {
         id: 2,
         docId: 1,
-        order: 0,               
+        order: 0,   
+        skipped: true,            
         groupIds: [],
         wrapperIds: [5,6]
       },
