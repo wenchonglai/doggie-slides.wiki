@@ -14,8 +14,8 @@ Table `users` stores user and user session information.
 - index on `email, unique: true`
 - index on `session_token, unique: true`
 
-## `files`
-Table `files` stores user ownership and default page width/height information.
+## `docs`
+Table `docs` stores user ownership and default page width/height information.
 
 |column name|data type|details|
 |-|-|-|
@@ -30,18 +30,19 @@ Table `files` stores user ownership and default page width/height information.
 - index on `owner_id`
 
 ## `slides`
-Table `slides` stores the slides in relation to `files` and their display orders(page numbers).
+Table `slides` stores the slides in relation to `docs` and their display orders(page numbers).
 
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
-|file_id|integer|not null, indexed, **foreign key**|
+|doc_id|integer|not null, indexed, **foreign key**|
 |order|integer|not null|
+|skipped|boolean|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `file_id` references `files`
-- index on `file_id`
-- index on `[file_id, order]: unique: true`
+- `doc_id` references `docs`
+- index on `doc_id`
+- index on `[doc_id, order]: unique: true`
 
 ## `groups`
 Table `groups` stores the groups in relation to slides.
