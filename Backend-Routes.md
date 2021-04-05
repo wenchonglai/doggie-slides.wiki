@@ -13,10 +13,10 @@
 - `POST /api/session` - log in
 - `DELETE /api/session` - log out
 
-### `files`
-*Currently, this application only supports one file per user. This file cannot be deleted.*
-- `GET /api/files/:id` - returns the file data
-- `PATCH /api/files/:id` - edit a file
+### `docs`
+*Currently, this application only supports one doc per user. This doc cannot be deleted.*
+- `GET /api/docs/:id` - returns the doc data
+- `PATCH /api/docs/:id` - edit a doc
 
 ### `slides`
 - `GET /api/slides/:id` - returns the slide data
