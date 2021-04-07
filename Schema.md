@@ -36,13 +36,13 @@ Table `slides` stores the slides in relation to `docs` and their display orders(
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |doc_id|integer|not null, indexed, **foreign key**|
-|order|integer|not null|
+|page|integer|not null|
 |skipped|boolean|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
 - `doc_id` references `docs`
 - index on `doc_id`
-- index on `[doc_id, order]: unique: true`
+- index on `[doc_id, page]`
 
 ## `groups`
 Table `groups` stores the groups in relation to slides.
@@ -65,6 +65,7 @@ Table `wrappers` stores the presentation element wrappers in relation to `slides
 |*id*|*integer*|*not null, primary key*|
 |group_id|integer|indexed, **foreign key**|
 |slide_id|integer|not null, indexed, **foreign key**|
+|object_id|integer|not null, indexed, **polymorphic foreign key**|
 |order|integer|not null|
 |type|string|not null|
 |width|integer|not null|
@@ -77,6 +78,7 @@ Table `wrappers` stores the presentation element wrappers in relation to `slides
 - `slide_id` references `slides, unique: true`
 - index on `slide_id`
 - `type` includes `["diagram", "image", "text", "group"]`  
+- index on `[object_id, type], unique: true`
 
 ## `shapes`
 Table `shapes` stores the geometric shapes in relation to `wrappers`, as well as their styles.
@@ -84,29 +86,23 @@ Table `shapes` stores the geometric shapes in relation to `wrappers`, as well as
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
 |type|string|not null|
 |path_string|text|not null|
 |style_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
 
 ## `images`
 Table `images` stores the images in relation to `wrappers`, as well as their actual sizes, crops, and styles 
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
 |width|integer|not null|
 |height|integer|not null|
 |transform_string|text|default: ""|
 |style_string|text|default: ""|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
 
 ## `textboxes`
 Table `textboxes` stores textboxes in relation to `wrappers`, as well as the text contents.
@@ -114,12 +110,9 @@ Table `textboxes` stores textboxes in relation to `wrappers`, as well as the tex
 |column name|data type|details|
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
-|wrapper_id|integer|not null, indexed, **foreign key**|
 |text|text|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `wrapper_id` references `wrappers`
-- index on `wrapper_id, unique: true`
 
 ## `text_styles`
 Table `text_styles` stores the text styles and their locations(offsets) in relation to `textboxes`.
@@ -131,5 +124,5 @@ Table `text_styles` stores the text styles and their locations(offsets) in relat
 |offset|integer|not null|
 |*created_at*|*datetime*|*not null*|
 |*updated_at*|*datetime*|*not null*|
-- `textbox_id` references `textboxs`
+- `textbox_id` references `textboxes`
 - index on `textbox_id`
