@@ -1,4 +1,4 @@
-# Frontend Routes
+# Frontend Routes and Components
 - `/`
   - `Splash`
 - `/signin/identifier`
@@ -10,7 +10,7 @@
 - `/signup`
   - `SignupPage`
     - `form`
-- `presentations/:slideId`
+- `presentations/:presentationId/slides/:slideId`
   - `SVGSlideIndex`
     - `SVGSlide`
       - `SVGWrapperGroup`
