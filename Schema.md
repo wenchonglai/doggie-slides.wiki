@@ -75,7 +75,7 @@ Table `wrappers` stores the presentation element wrappers in relation to `slides
 |*updated_at*|*datetime*|*not null*|
 - `group_id` references `groups`
 - index on `group_id`
-- `slide_id` references `slides, unique: true`
+- `slide_id` references `slides`
 - index on `slide_id`
 - `type` includes `["diagram", "image", "text", "group"]`  
 - index on `[object_id, type], unique: true`
