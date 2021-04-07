@@ -1,11 +1,16 @@
 # Frontend Routes
 - `/`
   - `Splash`
-- `/login`
-  - `SessionForm`
+- `/signin/identifier`
+  - `SigninEmailPage`
+    - `form`
+- `/signin/challenge`
+  - `SigninPasswordPage`
+    - `form`
 - `/signup`
-  - `SessionForm`
-- `presentations/:id/slides/:file_id`
+  - `SignupPage`
+    - `form`
+- `presentations/:slideId`
   - `SVGSlideIndex`
     - `SVGSlide`
       - `SVGWrapperGroup`
