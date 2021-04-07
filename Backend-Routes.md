@@ -22,10 +22,10 @@
 ### `slides`
 - `GET /api/slides/:id` - returns the slide data of a specific slide
 - `GET /api/slides` - returns the data of all slides belonging to the current doc
-- `POST /api/slides` - add a slide
-- `PATCH /api/slides/:id` - edit a slide without changing its page number
-- `DELETE /api/slides/:id` - delete a slide
+- `POST /api/slides` - add a slide; returns `/api/slides#index`
+- `PATCH /api/slides/:id` - edit a slide without changing its page number; returns `/api/slides#show`
 - `PATCH /api/slides/move` - batch reorder the slides the logged in user is accessible to (params: start, end, offset)
+- `DELETE /api/slides/:id` - delete a slide; returns `/api/slides#index`
 
 ### `wrappers`
 - `POST /api/wrappers` - add a wrapper
