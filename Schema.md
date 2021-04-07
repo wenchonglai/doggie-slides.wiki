@@ -78,6 +78,7 @@ Table `wrappers` stores the presentation element wrappers in relation to `slides
 - `slide_id` references `slides`
 - index on `slide_id`
 - `type` includes `["diagram", "image", "text", "group"]`  
+- `object_id` polymorphously references `shapes`, `images`, or `textboxes`
 - index on `[object_id, type], unique: true`
 
 ## `shapes`
