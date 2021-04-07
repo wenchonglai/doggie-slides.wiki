@@ -99,7 +99,6 @@ Table `images` stores the images in relation to `wrappers`, as well as their act
 |-|-|-|
 |*id*|*integer*|*not null, primary key*|
 |wrapper_id|integer|not null, indexed, **foreign key**|
-|url/blob|TBD|not null|
 |width|integer|not null|
 |height|integer|not null|
 |transform_string|text|default: ""|
