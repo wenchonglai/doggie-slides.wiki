@@ -15,11 +15,11 @@ Doggie Slides, a clone of Google Slides, is a web-based editing and presentation
   - Logged in users can switch between the filmstrip and grid views
   - (Bonus; as advised) Logged in users can switch between the editing and presentation modes
 
-### 5. Basic text editing (04/08/2018, 2 days)
+### 4. Basic text editing (04/08/2018, 2 days)
   - Logged in users can type in text boxes
   - Logged in users can add/change/remove basic text styles including fill, font family, bold, italic, underscore and horizontal alignments.
 
-### 4. Text and graphic element management and editing (04/10/2018, 2 days)
+### 5. Text and graphic element management and editing (04/10/2018, 2 days)
   - Logged in users can load/save text and graphic elements
   - Logged in users can scale/rotate text and graphic elements
   - Logged in users can change the orders of text and graphic elements
